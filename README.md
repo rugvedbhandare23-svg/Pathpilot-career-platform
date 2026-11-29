@@ -3,7 +3,7 @@
 UnsaidTalks Hackathon (29 Nov 2026) MVP. Takes a student from career confusion to a personalised, trackable learning journey.
 
 ## 🎥 Demo video
-**[Add your Google Drive screen-recording link here]** (mandatory)
+https://youtube.com/shorts/s9hCplEm_lI?si=sMuyrPXdx2xE4fi_
 
 ## Features
 1. **Onboarding** – education, year, interests, skills, goal, weekly hours, target weeks
