@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PathPilot – AI Career Development Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#667;--ac:#e8890c;--ac2:#2b6cf6;--ok:#1f9d55;--bd:#e3e5ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1c1f2a;--tx:#eceef5;--mu:#9aa0b4;--bd:#2d3142;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:14px 16px;font-weight:700;font-size:18px}header span{color:var(--ac)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:860px;margin:0 auto;padding:8px 14px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+h2{margin:6px 0}h3{margin:0 0 6px}.mu{color:var(--mu);font-size:13px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:5px 11px;border-radius:16px;border:1px solid var(--bd);cursor:pointer;background:var(--bg);font-size:13px}
+.chip.on{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;margin-top:12px}
+.btn.s{background:var(--ac2)}
+.bar{height:9px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bd)}.tag.g{background:var(--ok);color:#fff}.tag.r{background:#d64545;color:#fff}.tag.y{background:var(--ac);color:#fff}
+.t{display:flex;gap:8px;align-items:flex-start;margin:5px 0}.t input{width:auto;margin-top:4px}
+.chat{max-height:300px;overflow:auto}.m{margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--bg)}.m.u{background:var(--ac2);color:#fff}
+a{color:var(--ac2)}
+</style></head><body>
+<header>🧭 Path<span>Pilot</span> <span class="mu" style="font-weight:400">· AI career companion</span></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const C={
+"AI/ML Engineer":{tg:["ai","ml","math","python","problem solving","data"],d:"Build and deploy intelligent models.",
+sk:[["Python",20,"Python official tutorial / CS50P"],["Statistics",25,"Khan Academy Statistics"],["Linear Algebra",20,"3Blue1Brown Essence of Linear Algebra"],["Data Analysis",25,"Pandas docs + Kaggle Learn"],["Machine Learning",35,"Andrew Ng ML Specialization"],["Deep Learning",35,"fast.ai / PyTorch tutorials"],["MLOps & Deployment",20,"FastAPI + Docker basics"]],
+pr:[["Iris/Titanic classifier","b","Train and evaluate a baseline model; write a README."],["Image classifier web app","i","Fine-tune a CNN and serve it via FastAPI."],["End-to-end ML pipeline","c","Data ingest, training, tracking, deploy, monitoring."]],
+iq:["Explain bias vs variance.","How do you handle imbalanced data?","What is overfitting and how do you prevent it?","Walk me through an ML project you built."]},
+"Data Scientist":{tg:["data","math","statistics","problem solving","python","ai"],d:"Turn data into decisions.",
+sk:[["Python",20,"Python official tutorial"],["SQL",20,"Mode SQL tutorial"],["Statistics",25,"Khan Academy Statistics"],["Data Analysis",25,"Pandas docs + Kaggle Learn"],["Data Visualization",15,"Matplotlib / Plotly docs"],["Machine Learning",35,"scikit-learn user guide"],["Storytelling",10,"Storytelling with Data"]],
+pr:[["EDA on a public dataset","b","Clean data and present 5 insights."],["Sales forecasting dashboard","i","Time-series model plus an interactive dashboard."],["A/B test analysis case study","c","Design, analyse and report an experiment."]],
+iq:["Explain p-value simply.","Write a SQL query for top-N per group.","How do you detect outliers?","Describe a time data changed a decision."]},
+"Full Stack Developer":{tg:["web","design","frontend","backend","problem solving","apps"],d:"Build complete web products.",
+sk:[["HTML/CSS",15,"MDN Learn Web Development"],["JavaScript",25,"javascript.info"],["Git",8,"Pro Git book"],["React",25,"react.dev tutorial"],["Backend Development",30,"Node/Express or Django docs"],["APIs",15,"REST API design guide"],["Databases",25,"PostgreSQL tutorial"]],
+pr:[["Personal portfolio site","b","Responsive site deployed on GitHub Pages."],["Task manager with auth","i","CRUD app with login and a database."],["Real-time collaboration app","c","Websockets, deployment, CI."]],
+iq:["Explain the event loop.","REST vs GraphQL?","How does authentication with JWT work?","How would you optimise a slow page?"]},
+"Cybersecurity Analyst":{tg:["security","networks","problem solving","linux","hacking"],d:"Protect systems and data.",
+sk:[["Networking",25,"Cisco / Professor Messer Network+"],["Linux",20,"OverTheWire Bandit"],["Python",15,"Automate the Boring Stuff"],["Web Security",25,"PortSwigger Web Security Academy"],["Cryptography",15,"Cryptography I (Coursera)"],["Incident Response",20,"TryHackMe SOC path"]],
+pr:[["Home network scan report","b","Use Nmap and document findings."],["Vulnerable web app audit","i","Find and fix OWASP Top 10 bugs in DVWA."],["Mini SIEM log pipeline","c","Detect threats from logs with alerts."]],
+iq:["Explain XSS vs CSRF.","What is the CIA triad?","How does TLS work?","Describe how you'd respond to a breach."]},
+"DevOps/Cloud Engineer":{tg:["cloud","devops","linux","automation","backend","systems"],d:"Ship and run software reliably.",
+sk:[["Linux",20,"Linux Journey"],["Git",8,"Pro Git book"],["Docker",15,"Docker getting started"],["CI/CD",15,"GitHub Actions docs"],["Cloud Platforms",30,"AWS / Azure fundamentals"],["Kubernetes",25,"Kubernetes basics tutorial"],["Monitoring",10,"Prometheus + Grafana intro"]],
+pr:[["Dockerise an app","b","Containerise and run with compose."],["CI/CD pipeline","i","Auto-test and deploy on every push."],["Kubernetes deployment","c","Deploy with autoscaling and monitoring."]],
+iq:["Container vs VM?","Explain a CI/CD pipeline.","How do you do zero-downtime deploys?","What does Kubernetes solve?"]},
+"Mobile App Developer":{tg:["apps","mobile","design","frontend","problem solving"],d:"Create apps people carry everywhere.",
+sk:[["Programming Basics",20,"Kotlin or Dart tutorial"],["Git",8,"Pro Git book"],["UI Design",15,"Material Design guidelines"],["Flutter/React Native",35,"flutter.dev codelabs"],["APIs",15,"REST API design guide"],["Local Storage & State",15,"Framework state docs"],["App Publishing",8,"Play Console guide"]],
+pr:[["Habit tracker","b","Local storage, simple UI."],["Weather app","i","Consume a public API with caching."],["Full app with auth + sync","c","Backend integration and store release."]],
+iq:["Stateful vs stateless widget/component?","How do you handle offline data?","Explain app lifecycle.","How do you optimise performance?"]}};
+const INTS=["AI","ML","Data","Math","Web","Design","Security","Cloud","DevOps","Apps","Mobile","Problem Solving","Automation","Linux","Networks"];
+const ALLSK=[...new Set(Object.values(C).flatMap(c=>c.sk.map(s=>s[0])))].sort();
+const DEF={p:{edu:"B.Tech Computer Science",yr:"2nd Year",ints:[],skills:[],goal:"",hrs:10,wks:12},career:"",rate:{},done:{},chat:[],key:"",tab:"Profile"};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("pp")||"{}"))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+const save=()=>{try{localStorage.setItem("pp",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TABS=["Profile","Careers","Assess","Gaps","Roadmap","Projects","Progress","Prep","Mentor"];
+const MUL=[1,.6,.3,0];
+function rec(){const p=S.p,iv=p.ints.map(x=>x.toLowerCase());
+return Object.entries(C).map(([n,c])=>{const ih=c.tg.filter(t=>iv.some(i=>i.includes(t)||t.includes(i))).length,sh=c.sk.filter(s=>p.skills.includes(s[0])).length;
+let sc=Math.min(60,ih*20)+(sh/c.sk.length)*30+(p.goal&&n.toLowerCase().includes(p.goal.toLowerCase().split(" ")[0])?10:0);
+return{n,sc:Math.round(Math.min(100,sc)),ih,sh,c}}).sort((a,b)=>b.sc-a.sc)}
+const tasks=(sk)=>[`Learn: ${sk[2]}`,`Practice: solve exercises / notes on ${sk[0]}`,`Milestone: build a mini-demo using ${sk[0]}`];
+function eff(n,sk){const all=tasks(sk).every((_,i)=>S.done[n+"|"+sk[0]+"|"+i]);const r=S.rate[sk[0]]??(S.p.skills.includes(sk[0])?2:0);return all?3:r}
+function plan(){const c=C[S.career];if(!c)return null;let w=1,tot=0,items=[];
+for(const sk of c.sk){const r=S.rate[sk[0]]??(S.p.skills.includes(sk[0])?2:0),base=sk[1]*MUL[r];if(base<=0)continue;
+const wk=Math.max(1,Math.round(base/S.p.hrs));items.push({sk,r,hrs:Math.round(base),wk,s:w,e:w+wk-1});w+=wk;tot+=base}
+return{items,total:Math.round(tot),weeks:w-1,fit:w-1<=S.p.wks}}
+function progress(){const c=C[S.career];if(!c)return{p:0,d:0,t:0};let d=0,t=0;const pl=plan();pl.items.forEach(i=>tasks(i.sk).forEach((_,k)=>{t++;if(S.done[S.career+"|"+i.sk[0]+"|"+k])d++}));return{p:t?Math.round(d/t*100):100,d,t}}
+function need(){if(!S.career){return`<div class="card">Pick a career in <b>Careers</b> first.</div>`}return""}
+function insight(){const c=C[S.career];if(!c)return"Complete your profile and choose a career to get personalised insights.";
+const ef=c.sk.map(s=>[s[0],eff(S.career,s)]),strong=ef.filter(x=>x[1]>=2).map(x=>x[0]),gap=ef.filter(x=>x[1]<2).map(x=>x[0]),pg=progress();
+const ready=Math.round(ef.reduce((a,x)=>a+x[1],0)/(ef.length*3)*100),pl=plan();
+return`You're ~${ready}% ready for ${S.career}. Strengths: ${strong.join(", ")||"none yet - that's okay, everyone starts somewhere"}. Priority gaps: ${gap.slice(0,3).join(", ")||"none"}. `+(pl.fit?`Your plan (${pl.total}h) fits in ${S.p.wks} weeks at ${S.p.hrs}h/week.`:`Honest note: you need ~${pl.weeks} weeks at ${S.p.hrs}h/week - consider more hours or a longer timeline.`)+` Roadmap progress: ${pg.p}%. Next step: ${nextTask()}`}
+function nextTask(){const pl=plan();if(!pl)return"choose a career.";for(const i of pl.items)for(let k=0;k<3;k++)if(!S.done[S.career+"|"+i.sk[0]+"|"+k])return tasks(i.sk)[k]+" (week "+i.s+").";return"all roadmap tasks done - build a capstone project and start interview prep!"}
+async function ai(q){const ctx=`You are a concise career mentor for students. Profile: ${JSON.stringify(S.p)}. Target: ${S.career||"undecided"}. Skill ratings(0-3): ${JSON.stringify(S.rate)}. Answer in under 120 words.`;
+if(S.key){try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+encodeURIComponent(S.key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:ctx+"\nStudent: "+q}]}]})});const j=await r.json();const t=j.candidates?.[0]?.content?.parts?.[0]?.text;if(t)return t}catch(e){}}
+return local(q)}
+function local(q){q=q.toLowerCase();const c=C[S.career];
+if(/next|what should|start/.test(q))return"Next step: "+nextTask();
+if(/gap|missing|weak/.test(q))return insight();
+if(/project/.test(q)&&c)return"Try: "+c.pr.map(p=>p[0]).join(" → ")+". Start with the one matching your level in the Projects tab.";
+if(/interview|prepare/.test(q)&&c)return"Practise: "+c.iq.slice(0,2).join(" / ")+" See the Prep tab for more.";
+if(/career|choose|which/.test(q))return"Based on your profile, top matches: "+rec().slice(0,3).map(r=>r.n+" ("+r.sc+"%)").join(", ")+".";
+return insight()}
+function render(){const t=S.tab;$("nav").innerHTML=TABS.map(x=>`<button class="${x==t?"on":""}" onclick="go('${x}')">${x}</button>`).join("");
+$("app").innerHTML=V[t]();save()}
+function go(t){S.tab=t;render();scrollTo(0,0)}
+function tog(k,v,arr){const a=arr?S.p[k]:null;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()}
+function setp(k,v){S.p[k]=v;save()}
+const V={
+Profile(){const p=S.p;return`<h2>Tell us about you</h2><div class="card">
+<label>Education</label><input value="${esc(p.edu)}" oninput="setp('edu',this.value)">
+<label>Year</label><select onchange="setp('yr',this.value)">${["1st Year","2nd Year","3rd Year","4th Year","Graduate"].map(y=>`<option ${y==p.yr?"selected":""}>${y}</option>`).join("")}</select>
+<label>Interests</label><div class="chips">${INTS.map(i=>`<span class="chip ${p.ints.includes(i)?"on":""}" onclick="tog('ints','${i}',1)">${i}</span>`).join("")}</div>
+<label>Current skills</label><div class="chips">${ALLSK.map(i=>`<span class="chip ${p.skills.includes(i)?"on":""}" onclick="tog('skills','${i}',1)">${i}</span>`).join("")}</div>
+<label>Career goal (or leave blank if unsure)</label><input value="${esc(p.goal)}" placeholder="e.g. Full Stack Developer" oninput="setp('goal',this.value)">
+<div class="row"><div style="flex:1"><label>Hours / week</label><input type="number" min="1" max="60" value="${p.hrs}" oninput="setp('hrs',Math.max(1,+this.value||1))"></div><div style="flex:1"><label>Target weeks</label><input type="number" min="1" max="104" value="${p.wks}" oninput="setp('wks',Math.max(1,+this.value||1))"></div></div>
+<button class="btn" onclick="go('Careers')">Find my career paths →</button></div>`},
+Careers(){const r=rec();return`<h2>Career paths for you</h2><p class="mu">Scored from your interests, skills and goal.</p>`+r.map((x,i)=>`<div class="card"><div class="row"><h3>${x.n}</h3><span class="tag ${i<2?"g":""}">${x.sc}% match</span></div><div class="mu">${x.c.d}</div>
+<div class="bar" style="margin:8px 0"><i style="width:${x.sc}%"></i></div><div class="mu">Matches ${x.ih} interest(s) · you know ${x.sh}/${x.c.sk.length} core skills</div>
+<div class="mu">Key skills: ${x.c.sk.map(s=>s[0]).join(", ")}</div>
+<button class="btn ${S.career==x.n?"s":""}" onclick="S.career='${x.n}';go('Assess')">${S.career==x.n?"✓ Selected":"Select this path"}</button></div>`).join("")},
+Assess(){if(!S.career)return need();const c=C[S.career];return`<h2>Skill assessment · ${S.career}</h2><p class="mu">Rate yourself honestly: 0 none · 1 beginner · 2 comfortable · 3 job-ready.</p><div class="card">`+c.sk.map(s=>{const r=eff(S.career,s);return`<div style="margin:10px 0"><div class="row"><b>${s[0]}</b><span class="tag">${["None","Beginner","Comfortable","Job-ready"][r]}</span></div><input type="range" min="0" max="3" value="${r}" onchange="S.rate['${s[0]}']=+this.value;render()"></div>`}).join("")+`<button class="btn" onclick="go('Gaps')">Analyse my gaps →</button></div>`},
+Gaps(){if(!S.career)return need();const c=C[S.career];const ef=c.sk.map(s=>({n:s[0],r:eff(S.career,s)}));
+return`<h2>Skill gap analysis</h2><div class="card"><h3>🤖 AI insight</h3><div>${esc(insight())}</div></div>`+
+ef.map(x=>`<div class="card"><div class="row"><b>${x.n}</b><span class="tag ${x.r>=2?"g":x.r==1?"y":"r"}">${x.r>=2?"Strength":x.r==1?"Needs work":"Gap"}</span></div><div class="bar" style="margin-top:6px"><i style="width:${x.r/3*100}%"></i></div></div>`).join("")+`<button class="btn" onclick="go('Roadmap')">Build my roadmap →</button>`},
+Roadmap(){if(!S.career)return need();const pl=plan();
+return`<h2>Personalised roadmap</h2><div class="card"><b>${pl.total} hours</b> · ~${pl.weeks} weeks at ${S.p.hrs}h/week · target ${S.p.wks} weeks<br>${pl.fit?'<span class="tag g">Fits your timeline</span>':'<span class="tag y">Longer than target - adjust hours or weeks in Profile</span>'}<div class="mu">Adapts automatically: change ratings or tick tasks and the plan recalculates.</div></div>`+
+pl.items.map(i=>`<div class="card"><div class="row"><h3>Weeks ${i.s}${i.e>i.s?"–"+i.e:""}: ${i.sk[0]}</h3><span class="tag">${i.hrs}h</span></div>`+tasks(i.sk).map((t,k)=>{const id=S.career+"|"+i.sk[0]+"|"+k;return`<label class="t" style="font-weight:400"><input type="checkbox" ${S.done[id]?"checked":""} onchange="S.done['${id}']=this.checked;render()"><span>${esc(t)}</span></label>`}).join("")+`</div>`).join("")||"<div class='card'>You already look job-ready! Head to Projects.</div>"},
+Projects(){if(!S.career)return need();const c=C[S.career],ef=c.sk.map(s=>eff(S.career,s)),avg=ef.reduce((a,b)=>a+b,0)/ef.length,L=avg<1?"b":avg<2.2?"i":"c",nm={b:"Beginner",i:"Intermediate",c:"Capstone"};
+return`<h2>Project recommendations</h2><p class="mu">Your level now: <b>${nm[L]}</b> (rises as you complete roadmap tasks).</p>`+c.pr.map(p=>`<div class="card"><div class="row"><h3>${p[0]}</h3><span class="tag ${p[1]==L?"g":""}">${p[1]==L?"Recommended · ":""}${nm[p[1]]}</span></div><div>${p[2]}</div><div class="mu">Tip: publish it on GitHub with a README and demo.</div></div>`).join("")},
+Progress(){if(!S.career)return need();const g=progress(),c=C[S.career],pl=plan();
+return`<h2>Progress dashboard</h2><div class="card"><div class="row"><b>${S.career}</b><b>${g.p}%</b></div><div class="bar" style="margin:8px 0"><i style="width:${g.p}%"></i></div><div class="mu">${g.d}/${g.t} tasks done</div></div><div class="card"><h3>Skills mastered</h3><div class="chips">${c.sk.filter(s=>eff(S.career,s)>=3).map(s=>`<span class="tag g">${s[0]}</span>`).join("")||"<span class='mu'>None yet - tick all 3 tasks of a skill to master it.</span>"}</div></div><div class="card"><h3>Up next</h3>${esc(nextTask())}</div><button class="btn s" onclick="if(confirm('Reset everything?')){S=JSON.parse(JSON.stringify(DEF));render()}">Reset data</button>`},
+Prep(){if(!S.career)return need();const c=C[S.career];return`<h2>Interview & career prep</h2><div class="card"><h3>Practice questions</h3>`+c.iq.map(q=>`<div style="margin:8px 0">• ${q}</div>`).join("")+`</div><div class="card"><h3>Checklist</h3>${["Resume with 2+ projects","GitHub profile with READMEs","LinkedIn updated","Mock interview with a friend","Apply to 5 internships/week"].map(x=>`<div>☐ ${x}</div>`).join("")}</div>`},
+Mentor(){return`<h2>AI mentor</h2><div class="card chat" id="ch">${S.chat.map(m=>`<div class="m ${m.u?"u":""}">${esc(m.t)}</div>`).join("")||"<div class='mu'>Ask: What should I do next? What are my gaps? Which projects? Interview tips?</div>"}</div>
+<div class="card"><input id="q" placeholder="Ask your career mentor..." onkeydown="if(event.key=='Enter')ask()"><button class="btn" onclick="ask()">Send</button>
+<label>Optional: Gemini API key for LLM-powered answers (stored only in your browser)</label><input type="password" value="${esc(S.key)}" onchange="S.key=this.value.trim();save()" placeholder="Leave empty to use built-in guidance engine"></div>`}};
+async function ask(){const q=$("q").value.trim();if(!q)return;S.chat.push({u:1,t:q});render();const a=await ai(q);S.chat.push({t:a});render();const ch=$("ch");if(ch)ch.scrollTop=1e9}
+render();
+</script></body></html>
